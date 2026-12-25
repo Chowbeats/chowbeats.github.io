@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cookies em 3D | Padaria Jacarandá</title>
+<meta name="description" content="Escolha um cookie e role a página para ver ele girar, quebrar e puxar. Mockup da Padaria Jacarandá.">
+<meta name="theme-color" content="#120a20">
+<link rel="icon" href="../img/petal.webp">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@500;700&display=swap">
+<style>
+:root{--flood:#f2a531;--hi:#ffc65c;--fink:#2b1204;--fr:0%;--fr2:0%}
+*{box-sizing:border-box}html{background:#120a20}
+body{margin:0;font:500 18px/1.5 Figtree,system-ui,sans-serif;color:#fff;overflow-x:clip}
+h1,h2,.big{font-family:'Bagel Fat One','Arial Black',sans-serif;font-weight:400;line-height:1.02;margin:0;text-wrap:balance}
+button{font:inherit;color:inherit;cursor:pointer}a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+#stage{position:fixed;inset:0;height:100vh;height:100lvh;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,#38246b 0,#1b1033 42%,#120a20 75%)}
+#stage i{position:absolute;inset:0;clip-path:circle(var(--fr) at 50% 46%);background:radial-gradient(circle at 50% 45%,var(--hi),var(--flood) 62%)}
+#stage i+i{clip-path:circle(var(--fr2) at 50% 60%);background:#ffd45e}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .5s}.ready #gl{opacity:1}
+#poster{position:absolute;left:50%;top:44%;width:min(62vw,34vh);translate:-50% -50%;transition:opacity .4s}.ready #poster{opacity:0}
+header{position:fixed;z-index:5;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:14px max(5vw,20px);transition:color .4s}
+header a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}header .big{font-size:clamp(17px,4.4vw,21px)}header a+a{font-weight:700}
+.lit header,.lit main{color:var(--fink)}main{position:relative;z-index:1}
+section{position:relative;min-height:100vh;min-height:100svh;padding:88px max(6vw,22px) 40px}
+.t{max-width:400px}.t h2{font-size:clamp(38px,5vw,68px)}.t p{margin:14px 0 0;font-size:clamp(18px,1.5vw,21px)}
+.mid{display:flex;align-items:center}.right{justify-content:flex-end}
+#s0{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;width:min(100%,640px)}
+.row button{flex:none;width:56px;height:56px;border-radius:50%;border:0;background:#ffffff24;display:grid;place-items:center}
+#name{font-size:clamp(33px,5.6vw,68px)}#s0 h1{font:500 18px/1.4 Figtree,system-ui,sans-serif;margin-bottom:6px}
+#s0 .more{display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;font-weight:700;text-decoration:none}
+#s5{height:190vh;padding-bottom:0}.stick{position:sticky;top:0;height:100vh;height:100svh;margin-top:-88px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding-bottom:6vh}.stick .t{max-width:640px}
+#s6{height:150vh}#s6 .stick{color:#22144a}.cta{display:inline-flex;align-items:center;min-height:52px;padding:0 30px;margin-top:20px;border-radius:26px;background:#22144a;color:#fff;font-weight:700;text-decoration:none}
+footer{position:relative;z-index:2;background:#22144a;color:#d9d1ff;font-size:15px;padding:26px max(6vw,22px);display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between}
+@media(max-aspect-ratio:85/100){.mid{align-items:flex-end;justify-content:center;text-align:center;padding-bottom:9vh}.t h2{font-size:40px}}
+.nogl section:not(#s0){min-height:auto;height:auto}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="true"><i></i><i></i><img id="poster" src="../img/cho.webp" alt=""><canvas id="gl"></canvas></div>
+<header><a class="big" href="../">Padaria Jacarandá</a><a href="../#caixa">Montar caixa</a></header>
+<main>
+<section id="s0" data-k>
+<h1>Escolha seu cookie</h1>
+<div class="row"><button id="prev" aria-label="Cookie anterior"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="name" class="big" aria-live="polite">Clássico</div><button id="next" aria-label="Próximo cookie"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<a class="more" href="#s1">Role para conhecer <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></a>
+</section>
+<section id="s1" class="mid" data-k><div class="t"><h2 id="t1"></h2><p id="d1"></p></div></section>
+<section class="mid" data-k><div class="t"><h2 id="t2"></h2><p id="d2"></p></div></section>
+<section class="mid right" data-k><div class="t"><h2 id="t3"></h2><p id="d3"></p></div></section>
+<section class="mid" data-k><div class="t"><h2 id="t4"></h2><p id="d4"></p></div></section>
+<section id="s5" data-k><div class="stick"><div class="t"><h2 id="t5"></h2><p id="d5"></p></div></div></section>
+<section id="s6" data-k><div class="stick"><div class="t"><h2>Agora leva seis</h2><p>Escolha os sabores e monte a sua caixa.</p><a class="cta" href="../#caixa">Montar minha caixa</a></div></div></section>
+</main>
+<footer><span>Padaria Jacarandá</span><span>Sabores e textos ilustrativos, para aprovação do layout.</span></footer>
+<script src="app.js?v=4f1727ff" type="module"></script>
+</body>
+</html>
