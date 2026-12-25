@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Padaria Jacarandá</title>
+<meta name="description" content="Cookies que saem rolando do forno. Mockup da página da Padaria Jacarandá.">
+<link rel="icon" href="img/petal.webp">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0;background:#fff}
+a{color:#22144a}a:hover{color:#5a43b8}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid #22144a;outline-offset:3px}
+@keyframes petal{from{transform:translate(0,-260px) rotate(0)}to{transform:translate(-120px,820px) rotate(420deg)}}
+@keyframes rock{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes chompA{0%{transform:scale(1)}30%{transform:scale(1.06,.93)}60%{transform:scale(.97,1.03)}100%{transform:scale(1)}}
+@keyframes chompB{0%{transform:scale(1)}31%{transform:scale(1.06,.93)}61%{transform:scale(.97,1.03)}100%{transform:scale(1)}}
+@keyframes crumbA{from{opacity:1;transform:translate(0,0) rotate(0)}80%{opacity:1}to{opacity:0;transform:translate(var(--dx,40px),260px) rotate(300deg)}}
+@keyframes crumbB{from{opacity:1;transform:translate(0,0) rotate(0)}81%{opacity:1}to{opacity:0;transform:translate(var(--dx,40px),260px) rotate(300deg)}}
+@keyframes drop{0%{transform:translateY(-90px) rotate(-120deg)}65%{transform:translateY(6px) rotate(8deg)}100%{transform:none}}
+@keyframes label{from{transform:translateY(14px)}to{transform:none}}
+.pick img{transition:transform .35s cubic-bezier(.3,1.5,.5,1)}.pick:hover img{transform:rotate(50deg) scale(1.08)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: Figtree, system-ui, sans-serif; font-size: 17px; line-height: 1.5; color: #22144a; background: #ffffff; overflow-x: clip">
+
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 28px; padding: 14px max(5vw, 16px); background: #ffffff">
+<a href="#topo" style="font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-size: 25px; line-height: 1.1; text-decoration: none; color: #22144a">Padaria Jacarandá</a>
+<nav aria-label="Principal" style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 24px; font-weight: 600">
+<a href="#caixa" style="text-decoration: none; padding: 10px 0">Monte sua caixa</a>
+<a href="#balcao" style="text-decoration: none; padding: 10px 0">No balcão</a>
+<a href="#visite" style="text-decoration: none; padding: 10px 0">Visite</a>
+</nav>
+</header>
+
+<section id="topo" aria-label="Cookies da casa" style="position: relative; background: #a899f0; overflow: hidden; padding-top: clamp(56px, calc(134px - 6vw), 110px)">
+<img src="img/branch.webp?v=221b16" alt="" draggable="false" style="position: absolute; top: 0; left: 0; width: clamp(112px, 21vw, 290px); pointer-events: none">
+<img src="img/branch.webp?v=221b16" alt="" draggable="false" style="position: absolute; top: 0; right: 0; width: clamp(112px, 21vw, 290px); transform: scaleX(-1); pointer-events: none">
+<sc-for list="{{petals}}" as="p" hint-placeholder-count="10">
+<img src="img/petal.webp?v=8830bd" alt="" draggable="false" style="position: absolute; left: {{p.left}}; top: {{p.top}}; width: {{p.size}}; pointer-events: none; animation: petal {{p.dur}} linear {{p.delay}} infinite">
+</sc-for>
+
+<h1 style="position: relative; margin: 0 auto; padding: 0 16px; max-width: 700px; text-align: center; text-wrap: balance; font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(38px, 5.6vw, 68px); line-height: 1.02">Cookies que saem rolando do forno</h1>
+
+<div onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerEnter="{{hoverOn}}" onPointerLeave="{{hoverOff}}" style="position: relative; height: clamp(250px, 33vw, 400px); margin-top: clamp(24px, 3vw, 36px); touch-action: pan-y; user-select: none">
+<sc-for list="{{cookies}}" as="c" hint-placeholder-count="7">
+<button type="button" onClick="{{c.pick}}" aria-label="{{c.aria}}" tabindex="{{c.tab}}" style="position: absolute; left: 50%; bottom: -6px; width: clamp(240px, 32vw, 390px); aspect-ratio: 1; margin: 0 0 0 calc(clamp(240px, 32vw, 390px) / -2); padding: 0; border: 0; background: none; border-radius: 50%; transform-origin: 50% 100%; transform: {{c.move}}; opacity: {{c.opacity}}; z-index: {{c.z}}; transition: transform .95s cubic-bezier(.45,.05,.25,1), opacity .3s; -webkit-tap-highlight-color: transparent">
+<div aria-hidden="true" style="position: absolute; left: 22%; right: 18%; bottom: -1.5%; height: 6%; border-radius: 50%; background: radial-gradient(closest-side, rgba(34,20,74,.55), rgba(34,20,74,0))"></div>
+<div style="position: relative; width: 100%; height: 100%; transform-origin: 50% 96%; animation: {{c.chomp}}">
+<div style="position: relative; width: 100%; height: 100%; animation: {{c.rock}}">
+<sc-if value="{{c.bitten}}" hint-placeholder-val="{{false}}"><img src="{{c.img}}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; filter: {{c.inner}}; mask-image: {{c.maskIn}}; mask-composite: intersect"></sc-if>
+<img src="{{c.img}}" alt="" draggable="false" style="position: absolute; inset: 0; width: 100%; height: 100%; mask-image: {{c.mask}}; mask-composite: intersect; transform: {{c.spin}}; transition: transform .95s cubic-bezier(.45,.05,.25,1)">
+</div>
+</div>
+</button>
+</sc-for>
+<sc-if value="{{hasCrumbs}}" hint-placeholder-val="{{false}}">
+<div aria-hidden="true" style="position: absolute; left: 50%; top: 24%; width: 0; height: 0; z-index: 9; pointer-events: none">
+<sc-for list="{{crumbs}}" as="k" hint-placeholder-count="9">
+<div style="position: absolute; left: {{k.x}}; top: {{k.y}}; width: {{k.s}}; height: {{k.s}}; overflow: hidden; border-radius: 40% 60% 35% 65%; opacity: 0; animation: {{k.anim}}"><img src="{{current.img}}" alt="" style="display: block; width: 260px; height: 260px; margin: {{k.crop}}"></div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div style="position: relative; z-index: 10; background: #ffd45e; border-top: 10px solid #fff0bd; padding: 26px max(5vw, 16px) 34px">
+<div style="max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: 12px">
+<button type="button" onClick="{{prev}}" aria-label="Cookie anterior" style="width: 56px; height: 56px; border: 0; border-radius: 50%; background: #22144a; color: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg></button>
+<div style="text-align: center; min-height: clamp(92px, calc(172px - 8vw), 142px)">
+<div style="animation: {{labelAnim}}">
+<h2 style="margin: 0; font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(25px, 3.4vw, 40px); line-height: 1.1">{{current.name}}</h2>
+<p style="margin: 8px auto 0; max-width: 60ch; font-weight: 500">{{current.desc}}</p>
+</div>
+</div>
+<button type="button" onClick="{{next}}" aria-label="Próximo cookie" style="width: 56px; height: 56px; border: 0; border-radius: 50%; background: #22144a; color: #ffffff; display: grid; place-items: center"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"></path></svg></button>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 20px; margin-top: 12px">
+<a href="#caixa" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 24px; background: #22144a; color: #ffffff; font-weight: 700; text-decoration: none">Montar minha caixa</a>
+<button type="button" onClick="{{togglePause}}" style="min-height: 48px; padding: 0 8px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 4px">{{pauseLabel}}</button>
+</div>
+<p style="margin: 10px 0 0; text-align: center; font-size: 15px">{{hint}}</p>
+</div>
+</section>
+
+<section id="caixa" style="background: #ffffff; padding: clamp(56px, 7vw, 96px) max(5vw, 16px)">
+<div style="max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+<div>
+<h2 style="margin: 0; font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.05">Seis lugares, a mistura é sua</h2>
+<p style="margin: 14px 0 24px; max-width: 46ch">Toque em um sabor para colocar na caixa. Mudou de ideia? Toque no cookie dentro dela para tirar.</p>
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 18px 10px">
+<sc-for list="{{cookies}}" as="c" hint-placeholder-count="7">
+<button type="button" class="pick" onClick="{{c.add}}" aria-label="{{c.addAria}}" style="display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 0; border: 0; background: none; font-size: 15px; font-weight: 600; line-height: 1.2">
+<img src="{{c.img}}" alt="" style="width: 96px; height: 96px">
+<span>{{c.short}}</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div>
+<div style="background: #6b55c9; border-radius: 22px; padding: clamp(14px, 2vw, 24px); box-shadow: 0 14px 0 #4a3478">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(8px, 1.2vw, 14px)">
+<sc-for list="{{slots}}" as="s" hint-placeholder-count="6">
+<div style="aspect-ratio: 1; border-radius: 14px; background: #54409f">
+<sc-if value="{{s.full}}" hint-placeholder-val="{{true}}">
+<button type="button" onClick="{{s.remove}}" aria-label="{{s.aria}}" style="width: 100%; height: 100%; padding: 6%; border: 0; background: none; animation: drop .55s cubic-bezier(.4,0,.4,1)">
+<img src="{{s.c.img}}" alt="" style="display: block; width: 100%; height: 100%; filter: drop-shadow(0 5px 5px rgba(20,8,60,.45))">
+</button>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; margin-top: 36px">
+<p aria-live="polite" style="margin: 0; font-size: 19px; font-weight: 700">{{boxLabel}}</p>
+<a href="#visite" style="display: inline-flex; align-items: center; min-height: 48px; padding: 0 26px; border-radius: 24px; background: #ffd45e; color: #22144a; font-weight: 700; text-decoration: none">Encomendar esta caixa</a>
+</div>
+</div>
+</div>
+</section>
+
+<section id="balcao" style="background: #ffd45e; padding: clamp(56px, 7vw, 92px) max(5vw, 16px)">
+<div style="max-width: 1160px; margin: 0 auto">
+<h2 style="margin: 0 0 clamp(24px, 3vw, 40px); font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.05">E, claro, tudo que uma padaria tem</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 30px 48px">
+<div><h3 style="margin: 0; font-size: 25px; line-height: 1.2">Pão francês</h3><p style="margin: 6px 0 0">Casca que estala, miolo macio.</p></div>
+<div><h3 style="margin: 0; font-size: 25px; line-height: 1.2">Pão de queijo</h3><p style="margin: 6px 0 0">Quentinho, para comer andando.</p></div>
+<div><h3 style="margin: 0; font-size: 25px; line-height: 1.2">Sonho de creme</h3><p style="margin: 6px 0 0">Recheio até a borda, açúcar por cima.</p></div>
+<div><h3 style="margin: 0; font-size: 25px; line-height: 1.2">Pão na chapa</h3><p style="margin: 6px 0 0">Manteiga de verdade e chapa bem quente.</p></div>
+<div><h3 style="margin: 0; font-size: 25px; line-height: 1.2">Bolo de fubá</h3><p style="margin: 6px 0 0">Fofo, com erva-doce, em fatia ou inteiro.</p></div>
+<div><h3 style="margin: 0; font-size: 25px; line-height: 1.2">Café coado</h3><p style="margin: 6px 0 0">No coador de pano, puro ou pingado.</p></div>
+</div>
+</div>
+</section>
+
+<section id="visite" style="background: #22144a; color: #ffffff; padding: clamp(56px, 7vw, 92px) max(5vw, 16px)">
+<div style="max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); gap: clamp(32px, 5vw, 72px); align-items: center">
+<div data-picture-slot style="width: 100%; aspect-ratio: 4 / 3; border-radius: 22px; background: #a899f0; color: #22144a; display: grid; place-items: center; font-weight: 600">Foto da padaria</div>
+<div>
+<h2 style="margin: 0 0 24px; font-family: 'Bagel Fat One', 'Arial Black', sans-serif; font-weight: 400; font-size: clamp(32px, 4.2vw, 50px); line-height: 1.05">Passa aqui, o café está pronto</h2>
+<dl style="margin: 0; display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 14px 16px; font-size: 18px">
+<dt style="color: #cfc6ff">Endereço</dt><dd style="margin: 0; font-weight: 600">[Rua, número, bairro, cidade]</dd>
+<dt style="color: #cfc6ff">Horário</dt><dd style="margin: 0; font-weight: 600">[Dias e horários]</dd>
+<dt style="color: #cfc6ff">WhatsApp</dt><dd style="margin: 0; font-weight: 600">[Número para encomendas]</dd>
+<dt style="color: #cfc6ff">Instagram</dt><dd style="margin: 0; font-weight: 600">[@perfil]</dd>
+</dl>
+</div>
+</div>
+</section>
+
+<footer style="background: #22144a; color: #cfc6ff; padding: 0 max(5vw, 16px) 32px; font-size: 15px">
+<div style="max-width: 1160px; margin: 0 auto; padding-top: 22px; border-top: 1px solid #54409f; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px"><span>Padaria Jacarandá</span><span>Sabores e itens ilustrativos, para aprovação do layout.</span></div>
+</footer>
+</div>
+</template>
+<script src="vendor/react.production.min.js"></script>
+<script src="vendor/react-dom.production.min.js"></script>
+<script>
+
+class DCLogic extends React.Component { render() { return RENDER(this.renderVals()); } }
+const EV = { onclick: 'onClick', onpointerdown: 'onPointerDown', onpointerup: 'onPointerUp', onpointerenter: 'onPointerEnter', onpointerleave: 'onPointerLeave' };
+const AT = { class: 'className', tabindex: 'tabIndex', viewbox: 'viewBox', srcset: 'srcSet' };
+const camel = (k) => k.replace(/-([a-z])/g, (_, c) => c.toUpperCase());
+const get = (v, p) => p === 'true' ? true : p === 'false' ? false : p.split('.').reduce((o, k) => o == null ? o : o[k], v);
+const val = (t, v) => { const m = t.match(/^\{\{\s*([^}]+?)\s*\}\}$/); return m ? get(v, m[1]) : t.replace(/\{\{\s*([^}]+?)\s*\}\}/g, (_, p) => get(v, p) ?? ''); };
+function css(t) { const o = {}; let d = 0, b = ''; for (const c of t + ';') { if (c === '(') d++; if (c === ')') d--; if (c === ';' && !d) { const k = b.indexOf(':'); if (k > 0) o[camel(b.slice(0, k).trim())] = b.slice(k + 1).trim(); b = ''; } else b += c; } return o; }
+function node(n, v, key) {
+  if (n.nodeType === 3) return /^\s*$/.test(n.data) ? null : val(n.data, v);
+  if (n.nodeType !== 1) return null;
+  const kids = (w) => [...n.childNodes].map((c, i) => node(c, w, i)), tag = n.localName;
+  if (tag === 'sc-if') return val(n.getAttribute('value'), v) ? React.createElement(React.Fragment, { key }, ...kids(v)) : null;
+  if (tag === 'sc-for') { const as = n.getAttribute('as'); return React.createElement(React.Fragment, { key }, (val(n.getAttribute('list'), v) || []).map((x, i) => React.createElement(React.Fragment, { key: i }, ...kids({ ...v, [as]: x })))); }
+  const p = { key };
+  for (const a of n.attributes) { const x = val(a.value, v); if (a.name === 'style') p.style = css(String(x)); else if (EV[a.name]) p[EV[a.name]] = x; else p[AT[a.name] || (/^(aria|data)-/.test(a.name) ? a.name : camel(a.name))] = x; }
+  const k = kids(v); return React.createElement(tag, p, ...(k.length ? k : []));
+}
+const ROOT = document.getElementById('tpl').content;
+const RENDER = (v) => React.createElement(React.Fragment, null, ...[...ROOT.childNodes].map((c, i) => node(c, v, i)));
+const f = (n) => n.toFixed(1);
+const FLAVORS = [
+  { id: 'cho', short: 'Clássico', name: 'Clássico de gotas', desc: 'Baunilha, açúcar mascavo e chocolate meio amargo em pedaços grandes.', img: 'img/cho.webp?v=312298' },
+  { id: 'jac', short: 'Jacarandá', name: 'Jacarandá, o da casa', desc: 'Massa amanteigada com glacê lilás e florzinhas de açúcar.', img: 'img/jac.webp?v=48b06b' },
+  { id: 'rom', short: 'Romeu e Julieta', name: 'Romeu e Julieta', desc: 'Cubos de goiabada que derretem e queijo tostado por cima.', img: 'img/rom.webp?v=27d310' },
+  { id: 'red', short: 'Red velvet', name: 'Red velvet', desc: 'Massa vermelha macia com chocolate branco.', img: 'img/red.webp?v=91c122' },
+  { id: 'coc', short: 'Coco e limão', name: 'Coco e limão', desc: 'Fitas de coco queimado e raspas de limão-taiti.', img: 'img/coc.webp?v=ad6b96' },
+  { id: 'cac', short: 'Cacau e flor de sal', name: 'Cacau e flor de sal', desc: 'Bem escuro, puxa no meio, com o sal estalando no final.', img: 'img/cac.webp?v=3e34c7' },
+  { id: 'bri', short: 'Brigadeiro', name: 'Brigadeiro', desc: 'Cobertura de brigadeiro de panela e granulado sem economia.', img: 'img/bri.webp?v=cdd663' }
+];
+const PETALS = Array.from({ length: 12 }, (_, i) => ({ left: f(4 + i * 8.3) + '%', top: f(8 + (i * 37) % 60) + '%', size: 20 + (i * 7) % 17 + 'px', dur: 11 + (i * 3) % 8 + 's', delay: -(i * 2.7) + 's' }));
+const BITES = [
+  [[90, 22, 13], [78, 8, 12], [99, 37, 12], [76, 22, 9], [89, 34, 9]],
+  [[72, 30, 13], [58, 14, 13], [87, 46, 13], [66, 40, 10], [80, 50, 10], [54, 26, 9]],
+  [[52, 42, 14], [36, 24, 14], [68, 60, 14], [42, 38, 11], [62, 54, 11], [84, 66, 12], [30, 10, 13]]
+];
+const holes = (n, g) => BITES.slice(0, n).flat().map(([x, y, q]) => 'radial-gradient(ellipse ' + (q + g) + '% ' + (q + g) + '% at ' + x + '% ' + y + '%, transparent 97%, #000 100%)').join(', ');
+class Component extends DCLogic {
+  state = { i: 0, bites: 0, paused: false, moved: 0, box: ['cho', 'jac', 'rom', null, null, null] };
+  componentDidMount() {
+    this.last = Date.now();
+    this.mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+    this.timer = setInterval(() => {
+      if (this.mq.matches || this.state.paused || this.hover || this.state.bites) return;
+      if (Date.now() - this.last >= (this.props.seconds ?? 4) * 1000) this.go(this.state.i + 1);
+    }, 250);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  go(i) {
+    const n = FLAVORS.length;
+    this.last = Date.now();
+    this.setState((s) => ({ i: (i + n) % n, bites: 0, moved: s.moved + 1 }));
+  }
+  renderVals() {
+    const { i, bites, box, paused, moved } = this.state, n = FLAVORS.length;
+    const X = [0, 98, 172, 240], S = [1, 0.7, 0.5, 0.4], T = [0, 112, 197, 275];
+    const cookies = FLAVORS.map((c, k) => {
+      let o = (k - i + n) % n; if (o > 3) o -= n;
+      const a = Math.abs(o), g = Math.sign(o), on = o === 0;
+      return { ...c,
+        move: 'translateX(' + g * X[a] + '%) scale(' + S[a] + ')', spin: 'rotate(' + g * T[a] + 'deg)',
+        opacity: a === 3 ? 0 : 1, z: 5 - a, tab: a === 3 ? -1 : 0, bitten: on && bites > 0, mask: on && bites ? holes(bites, 2.2) : 'none', maskIn: on && bites ? holes(bites, 0) : 'none', inner: c.id === 'cac' ? 'blur(1px) brightness(.6)' : 'blur(1.5px) brightness(.72) saturate(1.1)',
+        rock: on && !bites ? 'rock 2.6s ease-in-out 1s infinite' : 'none',
+        chomp: on && bites ? (bites % 2 ? 'chompA' : 'chompB') + ' .4s ease-out' : 'none',
+        aria: on ? 'Dar uma mordida no cookie ' + c.name : 'Ver cookie ' + c.name,
+        pick: () => {
+          if (this.swiped) { this.swiped = false; return; }
+          this.last = Date.now();
+          if (on) this.setState({ bites: (bites + 1) % 4 }); else this.go(k);
+        },
+        addAria: 'Colocar ' + c.short + ' na caixa',
+        add: () => this.setState((s) => { const b = s.box.slice(), e = b.indexOf(null); if (e < 0) return null; b[e] = c.id; return { box: b }; })
+      };
+    });
+    const filled = box.filter(Boolean).length, left = 6 - filled, cur = FLAVORS[i];
+    return {
+      cookies, current: cur, petals: PETALS,
+      labelAnim: (moved % 2 ? 'label .45s ease-out' : 'label .46s ease-out'),
+      hasCrumbs: bites > 0,
+      crumbs: Array.from({ length: 11 }, (_, k) => ({ x: 20 + (k * 29) % 110 + 'px', y: (k * 17) % 60 - 20 + 'px', s: 9 + (k * 5) % 14 + 'px', crop: -(40 + (k * 31) % 150) + 'px 0 0 -' + (40 + (k * 47) % 150) + 'px', anim: (bites % 2 ? 'crumbA ' : 'crumbB ') + (0.6 + (k % 5) * 0.11) + 's ease-in' })),
+      slots: box.map((id, k) => { const c = FLAVORS.find((x) => x.id === id); return { full: !!c, c: c || {}, aria: c ? 'Tirar ' + c.short + ' da caixa' : '', remove: () => this.setState((s) => ({ box: s.box.map((v, j) => (j === k ? null : v)) })) }; }),
+      boxLabel: left === 0 ? 'Caixa completa' : left === 1 ? 'Falta 1 cookie' : 'Faltam ' + left + ' cookies',
+      hint: ['Toque no cookie do meio para dar uma mordida.', 'Mais uma?', 'Ninguém está olhando.', 'Toque de novo para pegar outro.'][bites],
+      pauseLabel: paused ? 'Voltar a rolar' : 'Pausar',
+      togglePause: () => { this.last = Date.now(); this.setState({ paused: !paused }); },
+      prev: () => this.go(i - 1), next: () => this.go(i + 1),
+      hoverOn: (e) => { if (e.pointerType === 'mouse') this.hover = true; },
+      hoverOff: () => { this.hover = false; this.last = Date.now(); this.x0 = null; },
+      down: (e) => { this.x0 = e.clientX; this.swiped = false; },
+      up: (e) => {
+        if (this.x0 == null) return;
+        const dx = e.clientX - this.x0; this.x0 = null;
+        if (Math.abs(dx) > 40) { this.swiped = true; setTimeout(() => { this.swiped = false; }, 60); this.go(i + (dx < 0 ? 1 : -1)); }
+      }
+    };
+  }
+}
+
+ReactDOM.createRoot(document.getElementById('app')).render(React.createElement(Component));
+</script>
+</body>
+</html>
